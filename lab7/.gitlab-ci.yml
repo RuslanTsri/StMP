@@ -1,0 +1,81 @@
+# File: .gitlab-ci.yml
+# Purpose: Validate, build, package, and manually deploy the Lab 7 sample.
+# Author: Цимбалюк Р. І.
+# End of file: .gitlab-ci.yml
+
+stages:
+  - validate
+  - test
+  - build
+  - package
+  - deploy
+
+variables:
+  NODE_VERSION: "20"
+  IMAGE_NAME: "$CI_REGISTRY_IMAGE/lab7"
+  IMAGE_TAG: "$CI_COMMIT_SHORT_SHA"
+  DOCKER_HOST: "tcp://docker:2376"
+  DOCKER_TLS_CERTDIR: "/certs"
+  DOCKER_TLS_VERIFY: "1"
+  DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+
+cache:
+  key: "$CI_COMMIT_REF_SLUG"
+  paths:
+    - node_modules/
+
+validate:typescript:
+  stage: validate
+  image: node:$NODE_VERSION
+  script:
+    - npm ci
+    - npm run build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "develop"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+test:config:
+  stage: test
+  image: node:$NODE_VERSION
+  script:
+    - npm ci
+    - npm run build
+    - npm test
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_COMMIT_BRANCH == "develop"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+build:docker:
+  stage: build
+  image: docker:24.0.5
+  services:
+    - name: docker:24.0.5-dind
+      alias: docker
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login "$CI_REGISTRY" --username "$CI_REGISTRY_USER" --password-stdin
+    - docker build --pull -t "$IMAGE_NAME:$IMAGE_TAG" .
+    - docker push "$IMAGE_NAME:$IMAGE_TAG"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+package:tarball:
+  stage: package
+  image: alpine:3.19
+  script:
+    - tar -czf "lab7-$CI_COMMIT_SHORT_SHA.tar.gz" src Dockerfile .gitlab-ci.yml package.json package-lock.json tsconfig.json
+  artifacts:
+    paths:
+      - "*.tar.gz"
+    expire_in: 30 days
+
+deploy:staging:
+  stage: deploy
+  image: alpine:3.19
+  script:
+    - echo "Deployment placeholder: connect the staging host and replace this command."
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
+  environment:
+    name: staging
+    url: "https://staging.example.com"

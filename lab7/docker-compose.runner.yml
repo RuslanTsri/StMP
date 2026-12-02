@@ -1,0 +1,27 @@
+# File: docker-compose.runner.yml
+# Purpose: Registers and runs a Docker-executor GitLab Runner.
+# Author: Цимбалюк Р. І.
+# End of file: docker-compose.runner.yml
+
+services:
+  gitlab-runner:
+    image: gitlab/gitlab-runner:alpine
+    restart: unless-stopped
+    environment:
+      CI_SERVER_URL: ${CI_SERVER_URL:?Set CI_SERVER_URL}
+      RUNNER_AUTH_TOKEN: ${RUNNER_AUTH_TOKEN:?Set RUNNER_AUTH_TOKEN}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - runner-config:/etc/gitlab-runner
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        if [ ! -s /etc/gitlab-runner/config.toml ]; then
+          gitlab-runner register --non-interactive --url "$CI_SERVER_URL"
+          --token "$RUNNER_AUTH_TOKEN" --executor docker
+          --docker-image "node:20-alpine" --docker-privileged;
+        fi;
+        exec gitlab-runner run --user=gitlab-runner --working-directory=/home/gitlab-runner
+
+volumes:
+  runner-config:

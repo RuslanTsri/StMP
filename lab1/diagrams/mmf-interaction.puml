@@ -1,0 +1,44 @@
+@startuml
+title Взаємодія процесів через Memory-Mapped File
+participant "Generator.exe" as Generator
+database "data.dat\nLocal\\MMF_DATA" as MMF
+participant "Global\\MMF_MUTEX" as Mutex
+participant "SorterBubble.exe /\nSorterSelection.exe" as Sorter
+participant "Visualizer.exe" as Visualizer
+
+Generator -> Mutex: CreateMutexA / WaitForSingleObject
+activate Generator
+Generator -> MMF: CreateFileA / CreateFileMappingA
+Generator -> MMF: MapViewOfFile; записати 20–30 int
+Generator -> MMF: FlushViewOfFile
+Generator -> Mutex: ReleaseMutex
+deactivate Generator
+
+Visualizer -> MMF: Відкрити файл і mapping
+activate Visualizer
+loop Таймер WM_TIMER кожні 500 мс
+  Visualizer -> Mutex: WaitForSingleObject
+  activate Mutex
+  Visualizer -> MMF: WM_PAINT: прочитати значення
+  Visualizer -> Visualizer: Намалювати масив
+  Visualizer -> Mutex: ReleaseMutex
+  deactivate Mutex
+end
+deactivate Visualizer
+
+activate Sorter
+loop Для кожного проходу сортування
+  Sorter -> Mutex: WaitForSingleObject
+  activate Mutex
+  Sorter -> MMF: Переставити елементи одного проходу
+  Sorter -> MMF: FlushViewOfFile
+  Sorter -> Mutex: ReleaseMutex
+  deactivate Mutex
+  Sorter -> Sorter: Sleep(1000)
+end
+deactivate Sorter
+note over MMF, Mutex
+  Відображення Local\\MMF_DATA містить спільний масив;
+  Global\\MMF_MUTEX захищає кожну операцію читання/запису.
+end note
+@enduml

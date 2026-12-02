@@ -1,0 +1,17 @@
+=== Network sniffer (Lab 6) ===
+[1] \Device\NPF_{7C9E3632-2675-4D62-B51D-5A4F1260E327} — WAN Miniport (IPv6)
+[2] \Device\NPF_{3D2FD886-7D79-4FAA-BC84-0EE50929DB13} — WAN Miniport (IP)
+[3] \Device\NPF_{8B98500F-4BF3-4880-8B90-CBC44DD5D053} — WAN Miniport (Network Monitor)
+[4] \Device\NPF_{7E00FADC-F6E5-4CDC-8571-456B2B0B6ACD} — Realtek RTL8822BE 802.11ac PCIe Adapter
+[5] \Device\NPF_{6B3E417F-64EA-4FE1-B91C-4CCDFEA4C98E} — Microsoft Wi-Fi Direct Virtual Adapter #3
+[6] \Device\NPF_{0CDCF323-E0D7-464F-94EF-49C9CA994269} — Microsoft Wi-Fi Direct Virtual Adapter
+[7] \Device\NPF_{A0EB6E8E-F03B-4912-9254-A4B1B0BEB0D3} — Hyper-V Virtual Ethernet Adapter
+[8] \Device\NPF_{49C00BD9-2442-4216-974D-5968DF8E253E} — Famatech Radmin VPN Ethernet Adapter
+[9] \Device\NPF_Loopback — Adapter for loopback traffic capture
+[10] \Device\NPF_{F9CBC592-71E1-476E-941B-9F612CCE2E10} — Realtek Gaming GbE Family Controller
+Capturing Ethernet frames on \Device\NPF_{7E00FADC-F6E5-4CDC-8571-456B2B0B6ACD} (promiscuous mode, filter=icmp, count=1).
+[ETH] SRC=90:32:4B:93:F7:D7 DST=2C:B6:C8:F8:53:F8 TYPE=0x0800
+[IP] SRC=192.168.8.7 DST=192.168.8.1 TTL=128 IHL=5 LEN=60 PROTO=ICMP
+[ICMP] TYPE=8 CODE=0
+---------------------------------------------------------
+Done. Parsed 1 IPv4 packets.

@@ -1,0 +1,7 @@
+Lab 3 isolated watcher check
+Test folder: lab3/run-scratch/watch-smoke/watch
+Observed events:
+00:36:16 CREATED probe.txt
+00:36:16 MODIFIED probe.txt
+00:36:17 DELETED probe.txt
+The temporary file was removed and the 5-second watcher exited.

@@ -1,0 +1,5 @@
+Safe-mode argument check only; raw capture was not started.
+Usage: sniffer.exe [--interface N] [--count N] [--filter tcp|udp|icmp] [--log FILE] [--raw-ip [--bind IPv4]]
+
+Exit code: 2; expected 2 for invalid/help argument; no socket opened.
+Npcap not installed; raw Winsock capture not attempted (no elevated rights).

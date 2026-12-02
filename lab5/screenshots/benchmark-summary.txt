@@ -1,0 +1,12 @@
+MainApp.exe --run (separate verification CSV)
+Exit code: 0
+Data rows: 36 (3 array sizes x 4 thread counts x 3 repeats)
+
+Sample rows (measured):
+size=100000 threads=1 repeat=1 time_ms=81.6746 result=50141840917
+size=100000 threads=1 repeat=2 time_ms=82.0776 result=50141840917
+size=100000 threads=1 repeat=3 time_ms=84.4722 result=50141840917
+size=100000 threads=2 repeat=1 time_ms=76.1541 result=50141840917
+...
+size=1000000 threads=8 repeat=3 time_ms=658.29 result=500064859558
+CSV: screenshots/benchmark-verification.csv

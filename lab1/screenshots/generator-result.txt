@@ -1,0 +1,6 @@
+Generator.exe exit code: 0
+File: E:\1_ZHTDU\Системне та мережеве програмування\lab1\run-scratch\data.dat
+Byte length: 100
+Integer count: 25
+Values: 12, 20, 44, 15, 58, 44, 95, 65, 76, 67, 52, 64, 15, 47, 89, 74, 33, 84, 77, 91, 32, 53, 61, 17, 64
+All values in [10,100]: True

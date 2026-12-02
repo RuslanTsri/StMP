@@ -1,0 +1,7 @@
+LAB 2 — SAFE DRY-RUN RESULT
+Exit code: 0
+LAB2_ALLOW_DESTRUCTIVE was unset.
+Inputs used only in lab2/run-scratch-safe. Remote target 203.0.113.1 is a documentation-only address.
+The script completed its read-only checks and wrote a run log plus a systeminfo file in the scratch directory.
+No email sent. No system time change. No process termination. No remote shutdown. No task registration. No archive created or deleted.
+The raw CMD log contains unreadable Cyrillic due to Windows batch code-page conversion; this summary reports only confirmed run status and dry-run boundaries.

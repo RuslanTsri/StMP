@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="900" viewBox="0 0 760 900" role="img" aria-labelledby="title desc">
+  <title id="title">Взаємодія процесів через Memory-Mapped File</title>
+  <desc id="desc">UML sequence diagram showing generator initialization, mutex-protected sorting and visualizer reads.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#31445f"/>
+    </marker>
+    <style>
+      text { font-family: Arial, 'Segoe UI', sans-serif; fill: #172033; }
+      .title { font-size: 22px; font-weight: 700; }
+      .actor { font-size: 13px; font-weight: 700; }
+      .label { font-size: 12px; }
+      .small { font-size: 11px; fill: #46566f; }
+      .line { stroke: #31445f; stroke-width: 1.7; marker-end: url(#arrow); }
+      .life { stroke: #9aa8ba; stroke-width: 1.3; stroke-dasharray: 6 5; }
+      .activation { fill: #dbeafe; stroke: #6283ad; stroke-width: 1; }
+      .frame { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect width="760" height="900" fill="#ffffff"/>
+  <text x="380" y="34" text-anchor="middle" class="title">Взаємодія процесів через Memory-Mapped File</text>
+  <g>
+    <rect x="18" y="58" width="112" height="58" rx="8" fill="#e8f0fe" stroke="#86a7d8"/>
+    <text x="74" y="83" text-anchor="middle" class="actor"><tspan x="74">Generator.exe</tspan><tspan x="74" dy="17">ініціалізація</tspan></text>
+    <rect x="165" y="58" width="122" height="58" rx="8" fill="#e8f5ee" stroke="#80b99a"/>
+    <text x="226" y="80" text-anchor="middle" class="actor"><tspan x="226">data.dat</tspan><tspan x="226" dy="16">Local\MMF_DATA</tspan></text>
+    <rect x="326" y="58" width="126" height="58" rx="8" fill="#fff5df" stroke="#d6ad5f"/>
+    <text x="389" y="80" text-anchor="middle" class="actor"><tspan x="389">Global\</tspan><tspan x="389" dy="16">MMF_MUTEX</tspan></text>
+    <rect x="490" y="58" width="122" height="58" rx="8" fill="#f2eafe" stroke="#ab8dcc"/>
+    <text x="551" y="80" text-anchor="middle" class="actor"><tspan x="551">Sorter</tspan><tspan x="551" dy="16">Bubble / Selection</tspan></text>
+    <rect x="650" y="58" width="92" height="58" rx="8" fill="#e8f0fe" stroke="#86a7d8"/>
+    <text x="696" y="83" text-anchor="middle" class="actor"><tspan x="696">Visualizer.exe</tspan><tspan x="696" dy="17">вікно</tspan></text>
+  </g>
+  <path class="life" d="M74 116 V760 M226 116 V760 M389 116 V760 M551 116 V760 M696 116 V760"/>
+  <rect class="activation" x="68" y="148" width="12" height="214" rx="3"/>
+  <rect class="activation" x="383" y="168" width="12" height="88" rx="3"/>
+  <line class="line" x1="80" y1="168" x2="382" y2="168"/>
+  <text x="230" y="158" text-anchor="middle" class="label">CreateMutexA → WaitForSingleObject</text>
+  <line class="line" x1="80" y1="208" x2="225" y2="208"/>
+  <text x="151" y="198" text-anchor="middle" class="label">CreateFileA / створення файла</text>
+  <line class="line" x1="80" y1="246" x2="225" y2="246"/>
+  <text x="151" y="236" text-anchor="middle" class="label">CreateFileMappingA / MapViewOfFile</text>
+  <line class="line" x1="80" y1="284" x2="225" y2="284"/>
+  <text x="151" y="274" text-anchor="middle" class="label">Записати 20–30 цілих чисел</text>
+  <line class="line" x1="80" y1="322" x2="225" y2="322"/>
+  <text x="151" y="312" text-anchor="middle" class="label">FlushViewOfFile</text>
+  <line class="line" x1="80" y1="350" x2="382" y2="350"/>
+  <text x="230" y="340" text-anchor="middle" class="label">ReleaseMutex</text>
+  <rect class="frame" x="145" y="390" width="590" height="346" rx="7"/>
+  <rect x="145" y="390" width="226" height="28" fill="#e9eef5" stroke="#94a3b8"/>
+  <text x="258" y="409" text-anchor="middle" class="small" font-weight="700">Періодична робота після ініціалізації</text>
+  <rect class="activation" x="545" y="450" width="12" height="220" rx="3"/>
+  <rect class="activation" x="690" y="432" width="12" height="240" rx="3"/>
+  <rect class="activation" x="383" y="440" width="12" height="222" rx="3"/>
+  <line class="line" x1="545" y1="456" x2="394" y2="456"/>
+  <text x="470" y="446" text-anchor="middle" class="label">Сортувальник: WaitForSingleObject</text>
+  <line class="line" x1="545" y1="492" x2="232" y2="492"/>
+  <text x="384" y="482" text-anchor="middle" class="label">Один прохід сортування у MMF</text>
+  <line class="line" x1="545" y1="528" x2="232" y2="528"/>
+  <text x="384" y="518" text-anchor="middle" class="label">FlushViewOfFile</text>
+  <line class="line" x1="545" y1="564" x2="394" y2="564"/>
+  <text x="470" y="554" text-anchor="middle" class="label">ReleaseMutex; Sleep(1000)</text>
+  <line class="line" x1="690" y1="606" x2="394" y2="606"/>
+  <text x="542" y="596" text-anchor="middle" class="label">WM_TIMER (500 мс): WaitForSingleObject</text>
+  <line class="line" x1="690" y1="638" x2="232" y2="638"/>
+  <text x="460" y="628" text-anchor="middle" class="label">WM_PAINT: прочитати масив та намалювати</text>
+  <line class="line" x1="690" y1="670" x2="394" y2="670"/>
+  <text x="542" y="660" text-anchor="middle" class="label">ReleaseMutex</text>
+  <text x="380" y="782" text-anchor="middle" class="small">Сортувальник і візуалізатор використовують те саме відображення пам’яті.</text>
+  <text x="380" y="803" text-anchor="middle" class="small">Mutex захищає кожен прохід сортування та кожне читання під час малювання.</text>
+  <rect x="82" y="833" width="596" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="380" y="851" text-anchor="middle" class="small">Локальний mapping: Local\MMF_DATA · Іменований mutex: Global\MMF_MUTEX</text>
+  <text x="380" y="868" text-anchor="middle" class="small">Доступні сортування: за зростанням (Bubble) або спаданням (Selection).</text>
+</svg>

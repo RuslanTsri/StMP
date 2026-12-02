@@ -1,0 +1,16 @@
+
+> lab7-cicd@1.0.0 build
+> tsc
+
+
+> lab7-cicd@1.0.0 test
+> node dist/validate-config.js
+
+GitLab CI configuration validation
+Stages found: validate, test, build, package, deploy
+Missing stages: none
+Missing or misplaced jobs: none
+RESULT: PASS
+
+npm run build exit: 0
+npm test exit: 0

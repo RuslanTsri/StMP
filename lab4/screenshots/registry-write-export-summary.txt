@@ -1,0 +1,15 @@
+Lab 4 temporary HKCU verification
+SetAutoStart exit:
+0
+SetAutoStart returned:
+AutoStart set
+Temporary Run value verified:
+True
+Temporary Run value removed:
+True
+REG export exit:
+0
+REG export content verified:
+True
+Temporary export key removed:
+True

@@ -1,0 +1,12 @@
+RegistryTool.exe --enumerate --taskcache
+Exit code: 0
+Read-only execution; registry was not modified.
+Run/RunOnce values were printed from HKLM and HKCU.
+TaskCache result from actual run:
+===== TaskCache =====
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tasks:
+  Cannot open registry key (error 5).
+HKEY_CURRENT_USER (current user's SID)\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\TaskCache\Tasks:
+  Cannot open registry key (error 2).
+
+No --set-autostart or --export operation was run.
